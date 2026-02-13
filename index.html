@@ -1,0 +1,136 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>my love?</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    text-align:center;
+    overflow:hidden;
+
+    /* CENTER CONTENT */
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Background image low opacity */
+body::before{
+    content:"";
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:url("p2.jpeg") center/cover;
+    opacity:0.3;
+    z-index:-1;
+}
+
+/* Couple photo */
+.couple{
+    width:300px;
+    border-radius:20px;
+}
+
+/* Title */
+h1{
+    font-size:60px;
+    color:#e60073;
+    margin:20px 0;
+}
+
+bntbox{
+    position: relative;
+}
+
+/* Buttons */
+button{
+    padding:18px 30px;
+    font-size:50px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    display: inline-block;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#no{
+    background:gray;
+    color:white;
+    position: absolute;
+   
+}
+
+/* Hide video first */
+#videoBox{
+    display:none;
+}
+
+video{
+    width:80%;
+    max-width:600px;
+    border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="p1.jpeg" class="couple">
+
+<h1>💖   Will You Marry Me? 💖</h1>
+<h1>varshini</h1>
+<div id="bntbox">
+<button id="yes">Yes 💍</button>
+<button id="no">No 🙈</button>
+</div>
+
+<div id="videoBox">
+    <video id="video">
+        <source src="vid.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+/* NO button run away */
+noBtn.addEventListener("mouseover",()=>{
+    const x = Math.random() * (window.innerWidth-100);
+    const y = Math.random() * (window.innerHeight-50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* YES button */
+document.getElementById("yes").onclick = ()=>{
+    const box = document.getElementById("videoBox");
+    const vid = document.getElementById("video");
+
+    box.style.display="block";
+    vid.play();
+
+    /* AUTO FULLSCREEN */
+    if (vid.requestFullscreen){
+        vid.requestFullscreen();
+    } 
+    else if (vid.webkitRequestFullscreen){
+        vid.webkitRequestFullscreen();
+    } 
+    else if (vid.msRequestFullscreen){
+        vid.msRequestFullscreen();
+    }
+};
+</script>
+
+</body>
+</html>
